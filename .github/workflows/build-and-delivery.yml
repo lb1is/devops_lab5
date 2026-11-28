@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Явно указываем скачать актуальную ветку main, а не старый коммит
+          ref: main
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -25,5 +28,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
+          # ГЛАВНОЕ ИСПРАВЛЕНИЕ: указываем, что собирать нужно текущую папку
+          context: .
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
